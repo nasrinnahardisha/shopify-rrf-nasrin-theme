@@ -1,0 +1,39 @@
+<div class="pt-10 px-6 bg-[#F2F0F1]">
+  <div class="container">
+    <div class="flex">
+      <div class="w-1/2 mt-7 ">
+        <h2 class="text-[64px] leading-[64px] text-black mb-8">FIND CLOTHES THAT MATCHES YOUR STYLE</h2>
+        <div class="max-w-lg">
+          Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality
+          and cater to your sense of style.
+        </div>
+        <button class="px-15 py-3 bg-black text-white text-center rounded-full mt-6 mb-6">Shop Now</button>
+        <div class="flex  space-x-7">
+          {% for i in (1..3) %}
+            <div class="w 1/3">
+              <div class="font-bold text-5xl mb-3">200+</div>
+              <div class="text-gray-400">International Brands</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="w-1/2 flex justify-end">
+        <div class="-mt-6 relative"><img src="{{ 'bg-image.jpg' | asset_url }}" alt="" width="" height=""></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "disabled_on": {
+    "groups": ["header","footer"]
+  },
+  "presets": [
+	{
+		"name": "Hero",
+	}
+  ]
+}
+{% endschema %}

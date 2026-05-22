@@ -1,0 +1,46 @@
+<script>
+    jQuery(document).ready(function($) {
+      $(".minus").on("click", function() {
+        let quantity = parseInt($(this).siblings(".quantity").text());
+  		if(quantity > 1){
+  			quantity--;
+
+        $(this).siblings(".quantity").text(quantity);
+        $(".quantity-hidden").val(quantity);
+
+        {% if type == "cart" %}
+        	$(this).closest("form").submit();
+      	{% endif %}
+        }
+      });
+
+
+
+      $(".plus").on("click", function() {
+  		let quantity = parseInt($(this).siblings(".quantity").text());
+
+  			  quantity++;
+
+  		$(this).siblings(".quantity").text(quantity);
+  		$(".quantity-hidden").val(quantity);
+
+  	{% if type == "cart" %}
+     	$(this).closest("form").submit();
+  	{% endif %}
+    });
+  });
+</script>
+
+<div class="bg-[#F0F0F0]  text-[#000000] flex items-center px-4  mr-4 rounded-full">
+  <button type="button" class="cursor-pointer px-2 py-1 text-lg minus">-</button>
+  <span class="cursor-pointer px-4 w-16 quantity">
+    {% if type == 'cart' %}
+      {{ quantity }}
+    {% else %}
+      1
+    {% endif %}
+  </span>
+  <button type="button" class="cursor-pointer px-2 py-1 text-lg plus">+</button>
+</div>
+
+<input name={%  if type == "cart" %}updates[{{ item_key }}] {% else %}quantity{% endif %} type="hidden"  min="1"  value="1" class="w-24 bg-gray-100 text-center rounded-full mr-2 quantity-hidden">

@@ -1,0 +1,29 @@
+
+<div class="text-black py-4 mb-8 font-bold text-2xl bg-white text-center  rrf-top-bar">
+    <div class="container">
+        {{section.settings.text}}
+    </div>
+  </div>
+{% schema  %} 
+{
+    "name": "newsletter-cta",
+    "disabled_on": {
+      "groups": ["header"]
+    },
+    "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "default": "Newsletter cta box",
+      "label": "text"
+    }
+
+  ],
+  "presets": [
+    {
+        "name": "newsletter-cta",
+    }
+  ]
+}
+
+ {% endschema %}  

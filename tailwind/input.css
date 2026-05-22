@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+.container {
+  @apply mx-auto px-4;
+}
+
+.rrf-top-bar a {
+  @apply underline font-bold;
+}
+
+.rrf-section-title {
+  @apply text-center text-5xl text-black mb-12;
+}
+
+.logo {
+  @apply w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 text-blue-400 hover:bg-black hover:text-white transition duration-300;
+}
+.logo1 {
+  @apply w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 text-blue-600 hover:bg-black hover:text-white transition duration-300;
+}
+.logo2 {
+  @apply w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 text-red-600 hover:bg-black hover:text-white transition duration-300;
+}
+.logo3 {
+  @apply w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 hover:bg-black hover:text-white transition duration-300;
+}
+
+
+
+.testimonial-carousel>svg {
+  @apply absolute right-10 -top-18 cursor-pointer;
+}
+
+.testimonial-carousel>svg:last-child {
+  @apply right-0;
+}
+
+.testimonial-carousel>.slick-list {
+  @apply -mx-[12px];
+  overflow: inherit;
+}
+
+.slick-slide {
+  @apply blur-[2px];
+}
+
+.testimonial-carousel .slick-slide.slick-active {
+  @apply blur-[0px];
+}
+
+.rrf-product-tab {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #ddd;
+}
+
+.rrf-product-tab button {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+}
+
+.rrf-product-tab button.active {
+  font-weight: bold;
+  border-bottom: 3px solid gray;
+}
+
+#filter-color > div {
+  @apply mr-4 mb-4 
+}
+.button-small > div {
+  @apply mr-4 mb-4 
+}

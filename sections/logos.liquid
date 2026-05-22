@@ -1,0 +1,46 @@
+<div class="bg-black py-10 my-8">
+    <div class="container">
+      <div class="flex justify-center items-center gap-6 flex-wrap">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when "logos" %}
+              <div class="flex-1 flex items-center justify-center w-32 h-32">
+                {{ block.settings.image | image_url: width: 200 | image_tag: class: 'max-w-full max-h-full object-contain' }}
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  
+{% schema %}
+{
+  "name": "Logos",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "logos",
+      "name": "Logos",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Upload Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logos"
+    }
+  ]
+}
+{% endschema %}

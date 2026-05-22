@@ -1,0 +1,70 @@
+<div class="single-product-box group text-black relative"> 
+
+  <div class="absolute hidden group-hover:flex right-4 top-4 flex-col" >
+    
+    <button class="bg-white cursor-pointer p-2 shadow mb-2 wishlist-btn" data-product_id="{{ product.id}}">
+      <span class="text">{% render 'heart-icon' %}</span>
+	  <span class="wish-listed hidden">
+        {% render 'heart-solid-icon' %}
+      </span>
+    </button>
+
+    <button class="quick-view-btn bg-white cursor-pointer p-2 shadow" data-product-handle="{{ product.handle }}">
+
+      <span class="text"> {% render 'adjustment-icon' %}</span>
+
+      <span class="loading-icon animate-spin hidden">
+        {% render 'cog-icon' %}
+      </span>
+
+    </button>
+
+  </div>
+  {% comment %} <div class="relative ">
+    <a href="{{ product.url }}" class="block   bg-[#f0eeed]rounded-lg mb-6 ">
+      <img class="w-full" src="{{'product-1.png' | asset_url}}" alt="" width="" height="">
+    </a>
+    <button
+      data-product-handle="{{product.handle }}"
+      class="flex justify-center absolute bottom-0 left-0 w-full p-3 text-center cursor-pointer quick-view-btn"
+    >
+      <span class="text"> Quick View </span>
+      <span class="loading-icon animate-spin hidden">
+        {% render 'cog-icon' %}
+      </span>
+    </button>
+  </div> {% endcomment %}
+
+ 
+    <a href="{{ product.url }}" class="bg-[#f0eed] block mb-6 rounded-xl p-4">
+      <img src="{{ 'product.png' | asset_url}}" width="" height="" alt="">
+    </a>
+ 
+
+  <h3 class="text-xl text-black">
+    <a href="{{ product.url }}">{{ product.title }}</a>
+  </h3>
+
+  <div class="flex items-center text-gray-500">
+    <div class="flex mr-2">
+      {% for i in (1..5) %}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="#FFD700"
+          stroke="#FFD700"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      {% endfor %}
+    </div>
+    3.3/5
+  </div>
+
+  <div class="text-2xl font-bold">$120</div>
+</div>

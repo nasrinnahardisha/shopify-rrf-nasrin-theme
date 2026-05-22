@@ -1,0 +1,130 @@
+<header>
+  <div class="py-6">
+    <div class="container">
+      <div class="flex -mx-4 items-center">
+        <div class="w-2/12 px-4">
+          <a href=""><img src="{{ 'logo.png' | asset_url }}" alt="logo" height="200" width="200"></a>
+        </div>
+        <div class="w-4/12 px-4">
+          <ul class="flex space-x-5 justify-center">
+            <li><a href="">Shop</a></li>
+            <li><a href="">On sale</a></li>
+            <li><a href="">New Arrivals</a></li>
+            <li><a href="">Brands</a></li>
+          </ul>
+        </div>
+        <div class="w-5/12 px-4 ">
+          <form class="flex bg-gray-200 rounded-full px-4 items-center" action="">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="feather feather-search"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input class="p-1 w-full focus:outline-none" type="search">
+          </form>
+        </div>
+        <div class="w-1/12 px-4 relative">
+          <div class="flex justify-end space-x-4">
+
+            <button class="mr-2 show-wish-list-btn relative">
+              {% render 'heart-solid-icon' %}
+              <span class="absolute bg-black text-white rounded-full text-xs top-2 -right-1 h-4 w-4">0</span>
+            </button>
+
+            <a href="">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="feather feather-shopping-cart"
+              >
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </a>
+            <a href="">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="feather feather-user"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+          </div>
+
+          {% comment %} <div class="absolute wishList-drawer z-10x right-0 top-auto bg-white p-6 mt-4 shadow-xl min-w-lg">
+            <button class="absolute wishList-drawer-close right-2 top-2 cursor-pointer p-4">
+              {% render 'close-icon' %}
+            </button>
+            <div id="wishList-drawer-items"></div>
+            <div class="text-center mt-4">
+              
+              <a href="#" class=" bg-black px-4 py-3 block text-white text-center"
+                >Add All Cart Item</a
+              >
+            </div>
+          
+          </div> {% endcomment %}
+          <div class="absolute cart-drawer hidden right-0 top-auto bg-white p-6 mt-4 shadow-xl min-w-lg">
+            <button class="absolute cart-drawer-close right-2 top-2 cursor-pointer p-4">
+              {% render 'close-icon' %}
+            </button>
+            <div id="cart-drawer-items"></div>
+            <div class="flex gap-4">
+              <a href="/cart" class="flex-1 border border-gray-200 bg-black px-4 py-3 block text-white text-center"
+                >View Cart</a
+              >
+              <a href="/checkout" class="flex-1 border border-gray-200 bg-black px-4 py-3 block text-white text-center"
+                >Checkout</a
+              >
+            </div>
+            <div class="text-center mt-4 cart-drawer-close  ">
+              <button>Continue Shopping</button>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "header",
+  "disabled_on": {
+    "groups": ["footer"]
+  },
+  "presets": [
+    {
+      "name": "header"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+<div class="bg-[#F0F0F0] p-4 mb-10 mt-10">
+    <div class="container">
+      <h2 class="rrf-section-title">BROWSE BY dress STYLE</h2>
+  
+      <div class="flex space-x-4 mt-10">
+        <img class="w-2/5" src="{{ 'catagory-4.png' | asset_url }}" alt="" width="[407px]" height="[289px]">
+        <img class="w-3/5" src="{{ 'catagory-3.png' | asset_url }}" alt="" width="[684px]" height="[289px]">
+      </div>
+      <div class="flex space-x-4 mt-7 mb-30">
+        <img class="w-3/5" src="{{ 'catagory-2.png' | asset_url }}" alt="" width="[407px]" height="[289px]">
+        <img class="w-2/5" src="{{ 'catagory-1.png' | asset_url }}" alt="" width="[684px]" height="[289px]">
+      </div>
+    </div>
+  </div>
+
+  {% schema %}
+{
+  "name": "category",
+  "disabled_on": {
+    "groups": ["header","footer"]
+  },
+  "presets": [
+	{
+		"name": "category",
+	}
+  ]
+}
+{% endschema %}

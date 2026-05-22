@@ -1,0 +1,54 @@
+@font-face {
+    font-family: 'Satoshi';
+    src: url('Satoshi-Bold.woff2') format('woff2'),
+        url('Satoshi-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('Satoshi-Regular.woff2') format('woff2'),
+        url('Satoshi-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Integral CF';
+    src: url('IntegralCF-Bold.woff2') format('woff2'),
+        url('IntegralCF-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+body .single-product-box h3{
+    font-family: 'Satoshi', sans-serif;
+}
+
+h1, h2, h3, h4, h6{
+    font-family: 'integral CF', sans-serif;
+    font-weight: 700;
+}
+
+.footer-logo{
+    margin-bottom: 20px;
+}
+
+header {
+    border-bottom: 1px solid #ccc;
+  }
+  
+  
+  .index header {
+    border-bottom: none;
+  }
+  
+  .show-wish-list-btn svg{
+    min-height: 25px;
+    min-width: 25px;
+  }
+  

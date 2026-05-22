@@ -1,0 +1,82 @@
+{% comment %} <div class="pt-20 pb-10">
+  <div class="container">
+    <h2 class="text-center text-[48px] mb-8 uppercase">{{ section.settings.title }}</h2>
+    {% assign columns = settings.product_columns | default: 3 %}
+    {% assign column_width = 100 | divided_by: columns %}
+    <div class="flex flex-wrap -mx-4">
+      {% for product in section.settings.collection.products %}
+        <div class="product-item px-4 single-product-box">
+          {% render 'product_item', product: product %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="flex justify-center mt-8 pb-16 border-b border-[#00000024]">
+      <a class="px-10 py-2 border border-[#00000024] rounded-full" href="">{{ section.settings.link_text }}</a>
+    </div>
+  </div>
+</div> {% endcomment %}
+
+
+<div class="py-20">
+  <div class="container">
+    <h2 class="rrf-section-title">{{ section.settings.title }}</h2>
+
+    <div class="flex flex-wrap -mx-4">
+        {% for product in section.settings.collection.products limit:section.settings.product_limit %}
+        <div class="w-1/4 px-4">
+          {% render 'single-product', product: product %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="flex justify-center mt-8 pb-16 border-b border-[#00000024]">
+      <a class="px-10 py-2 border border-[#00000024] rounded-full" href="">{{ section.settings.link_text }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product-Grid",
+  "disabled_on": {
+    "groups": ["header","footer"]
+  },
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "id": "collection",
+      "type": "collection",
+      "label": "Collection"
+    },
+    {
+      "id": "url",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "id": "link_text",
+      "type": "text",
+      "label": "Link Test",
+      "default": "View All"
+    },
+    {
+      "id": "product_limit",
+      "type": "range",
+      "label": "Number of products show",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+        "name": "Product grid",
+    }
+  ]
+}
+{% endschema %}
